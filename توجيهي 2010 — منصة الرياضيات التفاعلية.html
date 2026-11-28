@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>توجيهي 2010 | منصة الرياضيات — الصف الحادي عشر المسار الأكاديمي (وليد وائل البطاينة)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --primary-main: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(30, 58, 138, 0.09);
+      --primary-border: rgba(30, 58, 138, 0.28);
+      --primary-contrast: #ffffff;
+      --q-font-scale: 1;
+    }
+
+    html[data-accent="royal"] {
+      --primary-main: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(30, 58, 138, 0.09);
+      --primary-border: rgba(30, 58, 138, 0.28);
+    }
+    html[data-accent="emerald"] {
+      --primary-main: #065f46;
+      --primary-hover: #047857;
+      --primary-soft: rgba(6, 95, 70, 0.09);
+      --primary-border: rgba(6, 95, 70, 0.28);
+    }
+    html[data-accent="purple"] {
+      --primary-main: #5b21b6;
+      --primary-hover: #6d28d9;
+      --primary-soft: rgba(91, 33, 182, 0.09);
+      --primary-border: rgba(91, 33, 182, 0.28);
+    }
+    html[data-accent="amber"] {
+      --primary-main: #92400e;
+      --primary-hover: #b45309;
+      --primary-soft: rgba(146, 64, 14, 0.09);
+      --primary-border: rgba(146, 64, 14, 0.28);
+    }
+
+    html.dark[data-accent="royal"] {
+      --primary-main: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(59, 130, 246, 0.35);
+    }
+    html.dark[data-accent="emerald"] {
+      --primary-main: #10b981;
+      --primary-hover: #34d399;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --primary-border: rgba(16, 185, 129, 0.35);
+    }
+    html.dark[data-accent="purple"] {
+      --primary-main: #a855f7;
+      --primary-hover: #c084fc;
+      --primary-soft: rgba(168, 85, 247, 0.16);
+      --primary-border: rgba(168, 85, 247, 0.35);
+    }
+    html.dark[data-accent="amber"] {
+      --primary-main: #f59e0b;
+      --primary-hover: #fbbf24;
+      --primary-soft: rgba(245, 158, 11, 0.16);
+      --primary-border: rgba(245, 158, 11, 0.35);
+    }
+
+    html[data-font-size="sm"] { --q-font-scale: 0.9; }
+    html[data-font-size="md"] { --q-font-scale: 1; }
+    html[data-font-size="lg"] { --q-font-scale: 1.14; }
+    html[data-font-size="xl"] { --q-font-scale: 1.28; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-btn-primary {
+      background-color: var(--primary-main);
+      color: var(--primary-contrast);
+      transition: all 0.2s ease;
+    }
+    .theme-btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .theme-border-active {
+      border-color: var(--primary-main) !important;
+      background-color: var(--primary-soft) !important;
+    }
+
+    .theme-text-primary {
+      color: var(--primary-main);
+    }
+
+    .math-expr {
+      font-family: 'Tajawal', 'Cairo', serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 0.1rem 0.45rem;
+      margin: 0 0.12rem;
+      line-height: 1.45;
+    }
+
+    html.dark .math-expr {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.88em;
+      line-height: 1.05;
+      padding: 0 0.15rem;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 1px;
+      width: 100%;
+      text-align: center;
+    }
+    .frac-den {
+      padding-top: 1px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .question-dynamic-text {
+      font-size: calc(1.18rem * var(--q-font-scale));
+      line-height: 1.75;
+    }
+    @media (min-width: 640px) {
+      .question-dynamic-text {
+        font-size: calc(1.36rem * var(--q-font-scale));
+      }
+    }
+
+    .option-dynamic-text {
+      font-size: calc(0.98rem * var(--q-font-scale));
+    }
+
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    html.dark input[type="range"].custom-slider {
+      background: #334155;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-main);
+      border: 3px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease forwards;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100">
+
+  <!-- TOP NAVIGATION BAR FOR EXTERNAL SITES & SUBJECTS -->
+  <div class="bg-slate-900 dark:bg-black text-slate-200 border-b border-slate-800 dark:border-zinc-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span class="text-xs font-extrabold text-amber-400">مواقع ومنصات توجيهي 2010:</span>
+      </div>
+
+      <div id="top-sites-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <button
+        type="button"
+        id="open-sites-modal-btn"
+        class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-100 shrink-0 transition"
+      >
+        إدارة الروابط والنسخ 🔗
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl theme-btn-primary flex items-center justify-center font-black text-lg sm:text-xl shadow-md shrink-0">
+          ٢٠١٠
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-black text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight">توجيهي 2010</span>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
+              الرياضيات • الحادي عشر الأكاديمي
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 font-semibold truncate">
+            مؤسس ومنشئ التطبيق: <strong class="text-slate-800 dark:text-amber-400 font-extrabold">وليد وائل البطاينة</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button
+          id="quick-theme-toggle"
+          type="button"
+          title="تبديل سريع بين الوضع النهاري الأبيض والوضع الليلي الأسود"
+          class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-amber-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition"
+        >
+          <span id="quick-theme-icon" class="text-base">🌙</span>
+          <span id="quick-theme-label" class="hidden md:inline">الوضع الليلي</span>
+        </button>
+
+        <button
+          id="open-settings-btn"
+          type="button"
+          class="px-3.5 sm:px-4 py-2.5 rounded-xl theme-btn-primary font-extrabold text-xs sm:text-sm shadow-md flex items-center gap-2"
+        >
+          <span class="text-base">⚙️</span>
+          <span>الإعدادات</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- WELCOME HERO BANNER -->
+  <section class="relative overflow-hidden border-b border-slate-200 dark:border-zinc-800 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 dark:from-black dark:via-zinc-900 dark:to-black text-white">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-500/10 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-amber-500/10 blur-2xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-amber-300">
+            <span>المنهاج الأردني الجديد • الصف الحادي عشر (المسار الأكاديمي)</span>
+            <span class="text-white/30">|</span>
+            <span>الفصل الدراسي الأول</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-black leading-tight">
+            أهلاً بكم أبطال جيل <span class="text-amber-400">توجيهي 2010</span>
+            <span class="block text-emerald-400 text-xl sm:text-3xl mt-1">في المنصة التفاعلية لمادة الرياضيات</span>
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+            تدرب بذكاء على وحدات ودروس الرياضيات للفصل الدراسي الأول عبر بنك أسئلة متكامل يضم <strong class="text-white">1260 سؤالاً</strong> مع إمكانية دمج الوحدات والدروس، معرفة عدد الأسئلة لكل مستوى، وضبط الوقت والإعدادات بمرونة كاملة.
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/10 border border-amber-400/40 backdrop-blur-sm">
+              <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm shadow">
+                و.ب
+              </div>
+              <div>
+                <div class="text-[11px] text-amber-300 font-bold">مؤسس ومنشئ التطبيق</div>
+                <div class="text-sm sm:text-base font-black text-white">وليد وائل البطاينة</div>
+              </div>
+            </div>
+
+            <a
+              href="#exam-configurator"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5"
+            >
+              <span>ابدأ إعداد الامتحان</span>
+              <span>←</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-300 font-bold">إجمالي بنك الأسئلة</div>
+              <div class="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">1260 سؤال</div>
+            </div>
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 items-center justify-center font-black text-lg">∑</span>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-300 font-bold">الوحدات الدراسية</div>
+              <div class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">3 وحدات</div>
+            </div>
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 items-center justify-center font-black text-lg">٣</span>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-300 font-bold">الدروس المشمولة</div>
+              <div class="text-xl sm:text-2xl font-black text-sky-400 mt-0.5">12 درساً</div>
+            </div>
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-sky-400/20 text-sky-300 items-center justify-center font-black text-lg">١٢</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+
+    <!-- EXAM CONFIGURATOR -->
+    <section id="exam-configurator" class="bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-lg p-5 sm:p-8 space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-zinc-800 pb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-800 dark:bg-zinc-800 dark:text-amber-400 mb-1.5">
+            تخصيص الامتحان الذكي
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+            صمّم امتحانك حسب الوحدات، الدروس، والمستوى
+          </h2>
+        </div>
+
+        <div class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs sm:text-sm font-extrabold">
+          الأسئلة المتاحة في تحديدك:
+          <span id="available-pool-badge" class="theme-text-primary text-base sm:text-lg font-black mx-1">1260</span>
+          سؤالاً
+        </div>
+      </div>
+
+      <!-- STEP 1: MULTI-SELECT UNITS & LESSONS -->
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg theme-btn-primary text-xs flex items-center justify-center font-black">١</span>
+            <span>اختيار ودمج الوحدات والدروس</span>
+          </h3>
+          <span id="scope-summary-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
+            محدد: 3 وحدات • 12 درساً
+          </span>
+        </div>
+
+        <!-- Quick Unit Merge Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold text-slate-500 dark:text-zinc-400 ml-1">دمج سريع للوحدات:</span>
+          <button type="button" data-combo="U1,U2,U3" class="unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-extrabold theme-btn-primary shadow-sm">
+            الكل (3 وحدات)
+          </button>
+          <button type="button" data-combo="U1,U2" class="unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 transition">
+            الأولى + الثانية
+          </button>
+          <button type="button" data-combo="U2,U3" class="unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 transition">
+            الثانية + الثالثة
+          </button>
+          <button type="button" data-combo="U1,U3" class="unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 transition">
+            الأولى + الثالثة
+          </button>
+          <span class="text-slate-300 dark:text-zinc-700 hidden sm:inline">|</span>
+          <button type="button" data-combo="U1" class="unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 transition">
+            الأولى فقط
+          </button>
+          <button type="button" data-combo="U2" class="unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 transition">
+            الثانية فقط
+          </button>
+          <button type="button" data-combo="U3" class="unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 transition">
+            الثالثة فقط
+          </button>
+        </div>
+
+        <!-- Units Cards -->
+        <div id="units-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <!-- Lessons Multi-Select -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-black text-slate-800 dark:text-zinc-200">
+              تحديد أو دمج الدروس داخل الوحدات المختارة:
+            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="lessons-select-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                تحديد الكل
+              </button>
+              <button type="button" id="lessons-clear-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-800 hover:text-red-600 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 transition">
+                إلغاء الكل
+              </button>
+            </div>
+          </div>
+
+          <div id="lessons-groups-container" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <hr class="border-slate-100 dark:border-zinc-800" />
+
+      <!-- STEP 2: DIFFICULTY LEVELS WITH EXACT COUNTS -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg theme-btn-primary text-xs flex items-center justify-center font-black">٢</span>
+            <span>اختيار مستوى الصعوبة (مع عدد الأسئلة في الموقع والمتاح)</span>
+          </h3>
+          <span class="text-xs font-bold text-slate-500 dark:text-zinc-400">شامل: 1260 • سهل: 360 • متوسط: 360 • صعب: 300 • الوزاري 🔥: 240</span>
+        </div>
+
+        <div id="difficulty-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
+      </div>
+
+      <hr class="border-slate-100 dark:border-zinc-800" />
+
+      <!-- STEP 3: QUESTION COUNT & TIMER -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg theme-btn-primary text-xs flex items-center justify-center font-black">٣</span>
+              <span>عدد أسئلة الامتحان</span>
+            </h3>
+            <div class="flex items-center gap-2">
+              <input
+                id="q-count-input"
+                type="number"
+                min="1"
+                max="1260"
+                value="20"
+                class="w-24 px-3 py-1.5 rounded-xl border-2 border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-900 dark:text-white font-black text-center text-base focus:outline-none"
+              />
+              <span class="text-xs font-bold text-slate-500 dark:text-zinc-400">سؤال</span>
+            </div>
+          </div>
+
+          <input id="q-count-slider" type="range" min="5" max="1260" step="5" value="20" class="w-full custom-slider" />
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-qpreset="10" class="q-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">10</button>
+            <button type="button" data-qpreset="20" class="q-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold theme-btn-primary transition">20</button>
+            <button type="button" data-qpreset="30" class="q-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">30</button>
+            <button type="button" data-qpreset="50" class="q-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">50</button>
+            <button type="button" data-qpreset="100" class="q-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">100</button>
+            <button type="button" id="q-preset-all-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800 transition">
+              الكل المتاح (<span id="q-preset-all-num">1260</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg theme-btn-primary text-xs flex items-center justify-center font-black">٤</span>
+              <span>مؤقت السؤال (التايمر)</span>
+            </h3>
+            <span id="timer-status-label" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
+              60 ثانية لكل سؤال
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-tpreset="none" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 transition">بلا تايمر</button>
+            <button type="button" data-tpreset="10" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">10 ثوانٍ</button>
+            <button type="button" data-tpreset="15" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">15 ثانية</button>
+            <button type="button" data-tpreset="30" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">30 ثانية</button>
+            <button type="button" data-tpreset="45" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">45 ثانية</button>
+            <button type="button" data-tpreset="60" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold theme-btn-primary transition">60 ثانية</button>
+            <button type="button" data-tpreset="90" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">90 ثانية</button>
+            <button type="button" data-tpreset="120" class="t-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition">120 ثانية</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="config-notice" class="hidden rounded-2xl px-4 py-3 text-sm font-bold border"></div>
+
+      <div class="pt-4 border-t border-slate-100 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-semibold">
+          تُطبّق خيارات الصوت والخلط والشرح الفوري من لوحة <strong class="text-slate-800 dark:text-zinc-200">⚙️ الإعدادات</strong>.
+        </div>
+
+        <button
+          id="start-exam-btn"
+          type="button"
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl theme-btn-primary font-black text-base sm:text-lg shadow-xl flex items-center justify-center gap-2.5 transform hover:-translate-y-0.5"
+        >
+          <span>بدء الامتحان التفاعلي الآن</span>
+          <span>✦</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVE EXAM INTERFACE -->
+    <section id="exam-runner" class="hidden bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-xl overflow-hidden animate-fade-up">
+      <div class="bg-slate-900 dark:bg-black text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="run-q-counter" class="px-3.5 py-1 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm">
+            السؤال 1 من 20
+          </span>
+          <span id="run-diff-badge" class="px-3 py-1 rounded-xl bg-white/10 text-amber-300 font-bold text-xs sm:text-sm">
+            متوسط
+          </span>
+          <span id="run-unit-badge" class="hidden sm:inline-block px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 font-bold text-xs">
+            الوحدة الأولى
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="run-timer-box" class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 font-black text-sm flex items-center gap-1.5">
+            <span>⏱</span>
+            <span id="run-timer-val">60</span>
+            <span class="text-xs text-slate-300">ث</span>
+          </div>
+
+          <button
+            id="run-exit-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-extrabold transition"
+          >
+            خروج للإعدادات
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-2 bg-slate-200 dark:bg-zinc-800">
+        <div id="run-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-500 transition-all duration-300" style="width: 5%;"></div>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-slate-500 dark:text-zinc-400">
+          <span id="run-lesson-label">الدرس</span>
+          <span id="run-live-score" class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            الإجابات الصحيحة: 0 / 0
+          </span>
+        </div>
+
+        <div id="run-question-stem" class="question-dynamic-text font-extrabold text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6"></div>
+
+        <div id="run-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+        <div id="run-explanation-card" class="hidden rounded-2xl p-5 bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="run-feedback-heading" class="font-black text-sm sm:text-base text-slate-900 dark:text-amber-300">خطوات الحل التفصيلية</span>
+            <span id="run-feedback-pill" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <p id="run-explanation-body" class="text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="run-prev-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-slate-900 dark:hover:border-white font-extrabold text-sm transition disabled:opacity-40"
+          >
+            → السابق
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              id="run-next-btn"
+              type="button"
+              class="px-6 py-3 rounded-xl theme-btn-primary font-black text-sm sm:text-base shadow transition"
+            >
+              التالي ←
+            </button>
+
+            <button
+              id="run-finish-btn"
+              type="button"
+              class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow transition"
+            >
+              إنهاء الامتحان
+            </button>
+          </div>
+        </div>
+
+        <div id="run-navigator-wrapper" class="pt-4 border-t border-slate-100 dark:border-zinc-800">
+          <div class="text-xs font-extrabold text-slate-500 dark:text-zinc-400 mb-2.5">تصفح أرقام الأسئلة:</div>
+          <div id="run-navigator-grid" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="exam-results" class="hidden bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-xl p-6 sm:p-8 space-y-8 animate-fade-up">
+      <div class="text-center space-y-3 border-b border-slate-100 dark:border-zinc-800 pb-6">
+        <div id="res-trophy" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-3xl shadow-sm">🏆</div>
+        <div id="res-grade-badge" class="inline-block px-4 py-1 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">تقدير: ممتاز</div>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">تقرير نتيجة الامتحان — منصة توجيهي 2010</h3>
+        <p id="res-summary-text" class="text-slate-600 dark:text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto"></p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+        <div class="p-4 rounded-2xl bg-slate-900 dark:bg-black text-white border border-slate-800">
+          <div class="text-xs text-amber-400 font-bold mb-1">النسبة المئوية</div>
+          <div id="res-pct" class="text-2xl sm:text-3xl font-black">0%</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+          <div class="text-xs text-emerald-800 dark:text-emerald-300 font-bold mb-1">إجابات صحيحة</div>
+          <div id="res-correct" class="text-2xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-400">0</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800">
+          <div class="text-xs text-red-800 dark:text-red-300 font-bold mb-1">إجابات خاطئة</div>
+          <div id="res-wrong" class="text-2xl sm:text-3xl font-black text-red-700 dark:text-red-400">0</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+          <div class="text-xs text-amber-900 dark:text-amber-300 font-bold mb-1">الوقت المستغرق</div>
+          <div id="res-time-spent" class="text-2xl sm:text-3xl font-black text-amber-800 dark:text-amber-400">0 ث</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-slate-50 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-5 space-y-3">
+          <h4 class="font-black text-sm sm:text-base text-slate-900 dark:text-white">تحليل الأداء حسب الوحدات</h4>
+          <div id="res-unit-breakdown" class="space-y-3"></div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-800 p-5 space-y-3">
+          <h4 class="font-black text-sm sm:text-base text-slate-900 dark:text-white">تحليل الأداء حسب مستوى الصعوبة</h4>
+          <div id="res-diff-breakdown" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="res-retry-btn" type="button" class="px-6 py-3 rounded-2xl theme-btn-primary font-black text-sm sm:text-base shadow">
+          إعادة الامتحان بأسئلة جديدة
+        </button>
+        <button id="res-back-btn" type="button" class="px-6 py-3 rounded-2xl border-2 border-slate-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-slate-900 dark:hover:border-white font-extrabold text-sm sm:text-base transition">
+          العودة لإعداد الامتحان
+        </button>
+      </div>
+
+      <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-zinc-800">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h4 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">مراجعة الأسئلة والحلول التفصيلية</h4>
+          <div class="flex items-center gap-2">
+            <button type="button" id="filter-review-all" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold theme-btn-primary">
+              جميع الأسئلة
+            </button>
+            <button type="button" id="filter-review-wrong" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
+              الأسئلة الخاطئة فقط
+            </button>
+          </div>
+        </div>
+
+        <div id="res-review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-zinc-900 border-t border-slate-200 dark:border-zinc-800 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <div class="font-black text-slate-900 dark:text-white text-base">
+          توجيهي 2010 — منصة الرياضيات التفاعلية (الصف الحادي عشر المسار الأكاديمي)
+        </div>
+        <div class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mt-1">
+          مؤسس ومنشئ التطبيق: <strong class="text-slate-900 dark:text-amber-400 font-black">وليد وائل البطاينة</strong>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs font-bold text-slate-500 dark:text-zinc-400">
+        <span>1260 سؤالاً منهاجياً ووزارياً</span>
+        <span>•</span>
+        <button type="button" id="footer-settings-link" class="theme-text-primary hover:underline font-extrabold">
+          فتح الإعدادات الشاملة ⚙️
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPREHENSIVE SETTINGS MODAL -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-5 sm:px-7 py-4 bg-slate-900 dark:bg-black text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">⚙️</span>
+          <div>
+            <h3 class="font-black text-base sm:text-lg">الإعدادات الشاملة — منصة توجيهي 2010</h3>
+            <p class="text-[11px] text-amber-300 font-semibold">تأسيس: وليد وائل البطاينة</p>
+          </div>
+        </div>
+        <button id="close-settings-btn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-600 text-white font-black flex items-center justify-center transition">✕</button>
+      </div>
+
+      <div class="flex border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 px-3 sm:px-6 pt-2 gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button type="button" data-stab="appearance" class="settings-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-black border-b-2 border-blue-700 text-blue-800 dark:text-amber-400 dark:border-amber-400 bg-white dark:bg-zinc-900 shrink-0">
+          🎨 المظهر والألوان
+        </button>
+        <button type="button" data-stab="exam" class="settings-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shrink-0">
+          📝 إعدادات الامتحان
+        </button>
+        <button type="button" data-stab="sites" class="settings-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shrink-0">
+          🔗 مواقع المواد الأخرى
+        </button>
+        <button type="button" data-stab="data" class="settings-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shrink-0">
+          📊 الإحصائيات والبيانات
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-6 flex-1">
+        <!-- APPEARANCE -->
+        <div id="stab-panel-appearance" class="settings-panel space-y-6">
+          <div class="space-y-3">
+            <label class="block text-sm font-black text-slate-900 dark:text-white">لون خلفية الموقع (الوضع النهاري الأبيض / الوضع الليلي الأسود)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-theme-mode="light" class="theme-mode-card p-4 rounded-2xl border-2 border-slate-200 dark:border-zinc-700 bg-white text-slate-900 flex items-center justify-between transition">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">☀️</span>
+                  <div class="text-right">
+                    <div class="font-black text-sm">الوضع النهاري (أبيض)</div>
+                    <div class="text-xs text-slate-500">خلفية بيضاء واضحة ومشرقة</div>
+                  </div>
+                </div>
+                <span class="mode-check font-black text-blue-700">✓</span>
+              </button>
+
+              <button type="button" data-theme-mode="dark" class="theme-mode-card p-4 rounded-2xl border-2 border-slate-200 dark:border-zinc-700 bg-zinc-950 text-white flex items-center justify-between transition">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">🌙</span>
+                  <div class="text-right">
+                    <div class="font-black text-sm">الوضع الليلي (أسود)</div>
+                    <div class="text-xs text-zinc-400">خلفية سوداء داكنة مريحة للعين</div>
+                  </div>
+                </div>
+                <span class="mode-check font-black text-amber-400 hidden">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <label class="block text-sm font-black text-slate-900 dark:text-white">اللون الأساسي للمنصة</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button type="button" data-accent-choice="royal" class="accent-choice-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-zinc-700 flex items-center gap-2.5 font-extrabold text-xs sm:text-sm">
+                <span class="w-6 h-6 rounded-full bg-blue-800 shrink-0"></span>
+                <span>أزرق ملكي</span>
+              </button>
+              <button type="button" data-accent-choice="emerald" class="accent-choice-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-zinc-700 flex items-center gap-2.5 font-extrabold text-xs sm:text-sm">
+                <span class="w-6 h-6 rounded-full bg-emerald-700 shrink-0"></span>
+                <span>زمردي</span>
+              </button>
+              <button type="button" data-accent-choice="purple" class="accent-choice-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-zinc-700 flex items-center gap-2.5 font-extrabold text-xs sm:text-sm">
+                <span class="w-6 h-6 rounded-full bg-purple-700 shrink-0"></span>
+                <span>بنفسجي</span>
+              </button>
+              <button type="button" data-accent-choice="amber" class="accent-choice-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-zinc-700 flex items-center gap-2.5 font-extrabold text-xs sm:text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-700 shrink-0"></span>
+                <span>عنبري</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <label class="block text-sm font-black text-slate-900 dark:text-white">حجم خط الأسئلة والخيارات</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" data-fsize="sm" class="fsize-btn py-2.5 px-3 rounded-xl border border-slate-200 dark:border-zinc-700 font-extrabold text-xs">صغير</button>
+              <button type="button" data-fsize="md" class="fsize-btn py-2.5 px-3 rounded-xl border border-slate-200 dark:border-zinc-700 font-extrabold text-sm">متوسط</button>
+              <button type="button" data-fsize="lg" class="fsize-btn py-2.5 px-3 rounded-xl border border-slate-200 dark:border-zinc-700 font-extrabold text-base">كبير</button>
+              <button type="button" data-fsize="xl" class="fsize-btn py-2.5 px-3 rounded-xl border border-slate-200 dark:border-zinc-700 font-extrabold text-lg">كبير جداً</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXAM SETTINGS -->
+        <div id="stab-panel-exam" class="settings-panel hidden space-y-4">
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+            <div>
+              <div class="font-black text-sm text-slate-900 dark:text-white">المؤثرات الصوتية التفاعلية</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400">تشغيل أصوات تنبيه عند الإجابة أو انتهاء الوقت</div>
+            </div>
+            <input id="opt-sound" type="checkbox" checked class="w-5 h-5 rounded accent-blue-700 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+            <div>
+              <div class="font-black text-sm text-slate-900 dark:text-white">إظهار الشرح التفصيلي مباشرة بعد الإجابة</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400">عرض خطوات الحل فور اختيار الإجابة</div>
+            </div>
+            <input id="opt-instant-exp" type="checkbox" checked class="w-5 h-5 rounded accent-blue-700 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+            <div>
+              <div class="font-black text-sm text-slate-900 dark:text-white">الانتقال التلقائي للسؤال التالي</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400">الانتقال تلقائياً بعد ثانية ونصف من الإجابة</div>
+            </div>
+            <input id="opt-auto-next" type="checkbox" class="w-5 h-5 rounded accent-blue-700 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+            <div>
+              <div class="font-black text-sm text-slate-900 dark:text-white">خلط ترتيب الأسئلة</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400">عرض الأسئلة بترتيب عشوائي في كل امتحان</div>
+            </div>
+            <input id="opt-shuffle-q" type="checkbox" checked class="w-5 h-5 rounded accent-blue-700 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+            <div>
+              <div class="font-black text-sm text-slate-900 dark:text-white">خلط ترتيب الخيارات (أ، ب، ج، د)</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400">توزيع الخيارات بشكل عشوائي لكل سؤال</div>
+            </div>
+            <input id="opt-shuffle-opts" type="checkbox" checked class="w-5 h-5 rounded accent-blue-700 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+            <div>
+              <div class="font-black text-sm text-slate-900 dark:text-white">إظهار لوحة أرقام الأسئلة</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400">عرض شبكة أرقام الأسئلة للتنقل السريع</div>
+            </div>
+            <input id="opt-show-nav" type="checkbox" checked class="w-5 h-5 rounded accent-blue-700 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- SITES & LINKS TAB -->
+        <div id="stab-panel-sites" class="settings-panel hidden space-y-4">
+          <div id="settings-sites-list" class="space-y-3"></div>
+        </div>
+
+        <!-- STATS & DATA TAB -->
+        <div id="stab-panel-data" class="settings-panel hidden space-y-6">
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+              <div class="text-xs font-bold text-slate-500 dark:text-zinc-400">الاختبارات المنجزة</div>
+              <div id="stat-exams-done" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+              <div class="text-xs font-bold text-slate-500 dark:text-zinc-400">الأسئلة المحلولة</div>
+              <div id="stat-qs-solved" class="text-2xl font-black text-emerald-600 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+              <div class="text-xs font-bold text-slate-500 dark:text-zinc-400">متوسط الدرجات</div>
+              <div id="stat-avg-score" class="text-2xl font-black text-amber-500 mt-1">0%</div>
+            </div>
+          </div>
+
+          <div id="settings-reset-feedback" class="hidden rounded-xl p-3 text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"></div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button id="reset-stats-btn" type="button" class="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 hover:bg-red-100 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 font-extrabold text-xs sm:text-sm transition">
+              تصفير إحصائيات الطالب
+            </button>
+            <button id="reset-all-settings-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 font-extrabold text-xs sm:text-sm transition">
+              استعادة الإعدادات الافتراضية
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-7 py-3.5 bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+        <span class="text-xs font-bold text-slate-500 dark:text-zinc-400">يتم حفظ جميع إعداداتك تلقائياً</span>
+        <button id="done-settings-btn" type="button" class="px-6 py-2 rounded-xl theme-btn-primary font-black text-xs sm:text-sm">
+          حفظ وإغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITES DIRECTORY MODAL -->
+  <div id="sites-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl shadow-2xl w-full max-w-2xl p-6 space-y-5 animate-fade-up">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-zinc-800 pb-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">مواقع ومنصات توجيهي 2010</h3>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 font-semibold">تأسيس: وليد وائل البطاينة — فتح مباشر أو نسخ الرابط</p>
+        </div>
+        <button id="close-sites-modal-btn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 font-black">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800 p-3.5 text-xs text-amber-900 dark:text-amber-200 font-bold leading-relaxed">
+        إذا منع المتصفح أو الإطار المضمّن فتح رابط خارجي تلقائياً، يمكنك الضغط على زر <strong>«نسخ الرابط»</strong> ثم لصقه مباشرة في شريط العنوان بمتصفح الجهاز.
+      </div>
+
+      <div id="modal-sites-list" class="space-y-3 max-h-[55vh] overflow-y-auto"></div>
+
+      <div class="flex justify-end pt-2">
+        <button id="close-sites-modal-btn-2" type="button" class="px-5 py-2.5 rounded-xl theme-btn-primary font-black text-xs sm:text-sm">
+          إغلاق النافذة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. EXTERNAL SITES & SUBJECT LINKS
+         ----------------------------------------------------------------------- */
+      const EXTERNAL_SITES = [
+        {
+          id: 'site-1',
+          label: 'الموقع الأول (1)',
+          title: 'موقع توجيهي 2010 — الرابط الأول',
+          url: 'https://waelwaled543-byte.github.io/-/',
+          icon: '🌐'
+        },
+        {
+          id: 'site-2',
+          label: 'الموقع الثاني (2)',
+          title: 'موقع توجيهي 2010 — الرابط الثاني',
+          url: 'https://waelwaled543-byte.github.io/tawjihi/',
+          icon: '📘'
+        },
+        {
+          id: 'site-3',
+          label: 'الموقع الثالث (3)',
+          title: 'موقع توجيهي 2010 — الرابط الثالث',
+          url: 'https://waelwaled543-byte.github.io/-tawjihi-app/',
+          icon: '🚀'
+        }
+      ];
+
+      function copyLinkWithFeedback(url, btnEl) {
+        let copied = false;
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = url;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(temp);
+        } catch (_) {
+          copied = false;
+        }
+
+        if (btnEl) {
+          const prevText = btnEl.textContent;
+          btnEl.textContent = copied ? 'تم النسخ ✓' : url;
+          setTimeout(() => {
+            btnEl.textContent = prevText;
+          }, 2200);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         2. CURRICULUM (3 UNITS, 12 LESSONS) & 1,260 QUESTION BANK
+         ----------------------------------------------------------------------- */
+      const CURRICULUM = {
+        U1: {
+          id: 'U1',
+          shortTitle: 'الوحدة الأولى',
+          title: 'الوحدة ١: الاقترانات',
+          lessons: [
+            { id: 'U1_L1', name: 'الاقترانات المتشعبة' },
+            { id: 'U1_L2', name: 'اقتران القيمة المطلقة' },
+            { id: 'U1_L3', name: 'تحويلات الاقترانات' },
+            { id: 'U1_L4', name: 'الاقترانات العكسية' }
+          ]
+        },
+        U2: {
+          id: 'U2',
+          shortTitle: 'الوحدة الثانية',
+          title: 'الوحدة ٢: المتتاليات والمتسلسلات',
+          lessons: [
+            { id: 'U2_L1', name: 'المتتاليات والمتسلسلات' },
+            { id: 'U2_L2', name: 'المتتالية الحسابية' },
+            { id: 'U2_L3', name: 'المتتالية الهندسية' },
+            { id: 'U2_L4', name: 'المتسلسلات الهندسية اللانهائية' }
+          ]
+        },
+        U3: {
+          id: 'U3',
+          shortTitle: 'الوحدة الثالثة',
+          title: 'الوحدة ٣: النهايات والاتصال',
+          lessons: [
+            { id: 'U3_L1', name: 'مفهوم النهاية' },
+            { id: 'U3_L2', name: 'قوانين النهايات' },
+            { id: 'U3_L3', name: 'نهاية الاقترانات الكسرية والجذرية' },
+            { id: 'U3_L4', name: 'الاتصال' }
+          ]
+        }
+      };
+
+      // 105 * 12 = 1260 total questions
+      // سهل: 30 * 12 = 360 | متوسط: 30 * 12 = 360 | صعب: 25 * 12 = 300 | الوزاري 🔥: 20 * 12 = 240
+      const LESSON_QUOTAS = [
+        { difficulty: 'سهل', count: 30 },
+        { difficulty: 'متوسط', count: 30 },
+        { difficulty: 'صعب', count: 25 },
+        { difficulty: 'الوزاري 🔥', count: 20 }
+      ];
+
+      function frac(num, den) {
+        return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+      }
+      function math(html) {
+        return `<span class="math-expr">${html}</span>`;
+      }
+
+      function createSeededRng(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      function buildOptions(correctStr, distractors, rng) {
+        const set = new Set([correctStr]);
+        for (const d of distractors) {
+          if (set.size < 4 && d !== correctStr) set.add(d);
+        }
+        let k = 1;
+        while (set.size < 4) {
+          const alt = `${correctStr} (${k++})`;
+          if (!set.has(alt)) set.add(alt);
+        }
+        const arr = Array.from(set);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return { options: arr, correctIndex: arr.indexOf(correctStr) };
+      }
+
+      function makeLessonQuestion(lessonId, difficulty, v, idx, rng) {
+        switch (lessonId) {
+          case 'U1_L1': {
+            const m1 = ((idx % 4) + 2);
+            const b1 = ((idx % 5) + 1);
+            const c = ((idx % 4) + 1);
+            const k = ((idx % 6) + 3);
+            if (v % 2 === 1) {
+              const xVal = c - ((idx % 3) + 1);
+              const ans = m1 * xVal + b1;
+              const opt = buildOptions(`${ans}`, [`${xVal * xVal + k}`, `${ans + m1}`, `${-ans}`], rng);
+              return {
+                question: `[س${v}] إذا كان ${math(`f(x) = ${m1}x + ${b1}`)} عندما ${math(`x < ${c}`)}، و ${math(`f(x) = x^2 + ${k}`)} عندما ${math(`x \\ge ${c}`)}، فما قيمة ${math(`f(${xVal})`)}؟`,
+                options: opt.options,
+                correctIndex: opt.correctIndex,
+                explanation: `بما أن ${math(`${xVal} < ${c}`)} نعوض في القاعدة الأولى: ${math(`f(${xVal}) = ${m1}(${xVal}) + ${b1} = ${ans}`)}.`
+              };
+            } else {
+              const xVal = c + ((idx % 3) + 1);
+              const ans = xVal * xVal + k;
+              const opt = buildOptions(`${ans}`, [`${m1 * xVal + b1}`, `${ans - k}`, `${ans + 2}`], rng);
+              return {
+                question: `[س${v}] بالاعتماد على ${math(`f(x) = ${m1}x + ${b1}`)} لـ ${math(`x < ${c}`)} و ${math(`f(x) = x^2 + ${k}`)} لـ ${math(`x \\ge ${c}`)}، جد قيمة ${math(`f(${xVal})`)}؟`,
+                options: opt.options,
+                correctIndex: opt.correctIndex,
+                explanation: `بما أن ${math(`${xVal} \\ge ${c}`)} نعوض في القاعدة الثانية: ${math(`f(${xVal}) = (${xVal})^2 + ${k} = ${ans}`)}.`
+              };
+            }
+          }
+
+          case 'U1_L2': {
+            const a = ((idx % 3) + 1) * (idx % 4 === 0 ? -1 : 1);
+            const h = ((idx % 7) - 3);
+            const k = ((idx % 7) - 3);
+            const hStr = h === 0 ? 'x' : (h > 0 ? `x - ${h}` : `x + ${Math.abs(h)}`);
+            const kStr = k === 0 ? '' : (k > 0 ? ` + ${k}` : ` - ${Math.abs(k)}`);
+
+            if (v % 2 === 1) {
+              const vertex = `(${h}, ${k})`;
+              const opt = buildOptions(vertex, [`(${-h}, ${k})`, `(${h}, ${-k})`, `(${k}, ${h})`], rng);
+              return {
+                question: `[س${v}] ما إحداثيا رأس منحنى اقتران القيمة المطلقة ${math(`f(x) = ${a === 1 ? '' : a === -1 ? '-' : a}|${hStr}|${kStr}`)}؟`,
+                options: opt.options,
+                correctIndex: opt.correctIndex,
+                explanation: `إحداثيا رأس اقتران القيمة المطلقة ${math('f(x) = a|x - h| + k')} هما ${math('(h, k)')}، أي ${math(vertex)}.`
+              };
+            } else {
+              const r = ((idx % 5) + 2);
+              const sol1 = h + r;
+              const sol2 = h - r;
+              const ans = `{${sol1}, ${sol2}}`;
+              const opt = buildOptions(ans, [`{${sol1}, ${-sol2}}`, `{${-sol1}, ${sol2}}`, `{${r}, ${-r}}`], rng);
+              return {
+                question: `[س${v}] ما مجموعة حل معادلة القيمة المطلقة ${math(`|${hStr}| = ${r}`)}؟`,
+                options: opt.options,
+                correctIndex: opt.correctIndex,
+                explanation: `نحل المعادلتين ${math(`${hStr} = ${r}`)} و ${math(`${hStr} = -${r}`)} فينتج ${math(ans)}.`
+              };
+            }
+          }
+
+          case 'U1_L3': {
+            const h = ((idx % 5) + 1);
+            const k = ((idx % 6) + 2);
+            if (idx % 2 === 0) {
+              return {
+                question: `[س${v}] ما قاعدة الاقتران ${math('g(x)')} الناتج عن انسحاب منحنى ${math('f(x) = x^2')} بمقدار ${math(`${h}`)} وحدات إلى اليمين و ${math(`${k}`)} وحدات إلى الأعلى؟`,
+                options: buildOptions(
+                  math(`g(x) = (x - ${h})^2 + ${k}`),
+                  [math(`g(x) = (x + ${h})^2 + ${k}`), math(`g(x) = (x - ${h})^2 - ${k}`), math(`g(x) = (x + ${k})^2 + ${h}`)],
+                  rng
+                ).options,
+                correctIndex: buildOptions(
+                  math(`g(x) = (x - ${h})^2 + ${k}`),
+                  [math(`g(x) = (x + ${h})^2 + ${k}`), math(`g(x) = (x - ${h})^2 - ${k}`), math(`g(x) = (x + ${k})^2 + ${h}`)],
+                  rng
+                ).correctIndex,
+                explanation: `الانسحاب إلى اليمين بمقدار ${math(`${h}`)} يبدّل ${math('x')} بـ ${math(`(x - ${h})`)} والانسحاب للأعلى يضيف ${math(`+${k}`)}.`
+              };
+            } else {
+              const opt = buildOptions(
+                math(`g(x) = (x + ${h})^2 - ${k}`),
+                [math(`g(x) = (x - ${h})^2 - ${k}`), math(`g(x) = (x + ${h})^2 + ${k}`), math(`g(x) = x^2 - ${h + k}`)],
+                rng
+              );
+              return {
+                question: `[س${v}] ما قاعدة الاقتران ${math('g(x)')} الناتج عن انسحاب منحنى ${math('f(x) = x^2')} بمقدار ${math(`${h}`)} وحدات إلى اليسار و ${math(`${k}`)} وحدات إلى الأسفل؟`,
+                options: opt.options,
+                correctIndex: opt.correctIndex,
+                explanation: `الانسحاب إلى اليسار بمقدار ${math(`${h}`)} يبدّل ${math('x')} بـ ${math(`(x + ${h})`)} والانسحاب للأسفل يطرح ${math(`${k}`)}.`
+              };
+            }
+          }
+
+          case 'U1_L4': {
+            const a = ((idx % 4) + 2);
+            const b = ((idx % 5) + 1);
+            const xVal = ((idx % 4) + 1);
+            const yVal = a * xVal + b;
+            const opt = buildOptions(`${xVal}`, [`${yVal}`, `${a * yVal + b}`, `${xVal + b}`], rng);
+            return {
+              question: `[س${v}] إذا كان ${math(`f(x) = ${a}x + ${b}`)} اقتراناً واحد لواحد، فما قيمة ${math(`f^{-1}(${yVal})`)}؟`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `نحل المعادلة ${math(`${a}x + ${b} = ${yVal}`)} لنحصل على ${math(`x = ${xVal}`)}.`
+            };
+          }
+
+          case 'U2_L1': {
+            const m = ((idx % 5) + 2);
+            const b = ((idx % 6) + 1) * (idx % 2 === 0 ? 1 : -1);
+            const n = ((idx % 6) + 4);
+            const ans = m * n + b;
+            const opt = buildOptions(`${ans}`, [`${ans + m}`, `${ans - m}`, `${m * (n - 1) + b}`], rng);
+            return {
+              question: `[س${v}] إذا كان الحد العام لمتتالية هو ${math(`a_n = ${m}n ${b >= 0 ? '+' : '-'} ${Math.abs(b)}`)}، فما قيمة ${math(`a_{${n}}`)}؟`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `بالتعويض المباشر عن ${math(`n = ${n}`)}: ${math(`a_{${n}} = ${m}(${n}) ${b >= 0 ? '+' : '-'} ${Math.abs(b)} = ${ans}`)}.`
+            };
+          }
+
+          case 'U2_L2': {
+            const a1 = ((idx % 7) + 2);
+            const d = ((idx % 4) + 2) * (idx % 3 === 0 ? -1 : 1);
+            const n = ((idx % 6) + 5);
+            const an = a1 + (n - 1) * d;
+            const opt = buildOptions(`${an}`, [`${a1 + n * d}`, `${an + d}`, `${an - d}`], rng);
+            return {
+              question: `[س${v}] متتالية حسابية حدها الأول ${math(`a_1 = ${a1}`)} وأساسها ${math(`d = ${d}`)}، جد قيمة حدها رقم ${math(`${n}`)}؟`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `${math(`a_{${n}} = a_1 + (${n - 1})d = ${a1} + (${n - 1})(${d}) = ${an}`)}.`
+            };
+          }
+
+          case 'U2_L3': {
+            const a1 = ((idx % 4) + 2);
+            const r = ((idx % 2) + 2);
+            const n = ((idx % 3) + 3);
+            const an = a1 * Math.pow(r, n - 1);
+            const opt = buildOptions(`${an}`, [`${a1 * Math.pow(r, n)}`, `${a1 * r * (n - 1)}`, `${an / r}`], rng);
+            return {
+              question: `[س${v}] متتالية هندسية حدها الأول ${math(`a_1 = ${a1}`)} وأساسها ${math(`r = ${r}`)}، جد قيمة حدها رقم ${math(`${n}`)}؟`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `${math(`a_{${n}} = a_1 \\cdot r^{${n - 1}} = ${a1} \\times ${r}^{${n - 1}} = ${an}`)}.`
+            };
+          }
+
+          case 'U2_L4': {
+            const dens = [2, 3, 4, 5];
+            const den = dens[idx % dens.length];
+            const mult = ((idx % 5) + 1);
+            const a1 = mult * (den - 1);
+            const sumInf = mult * den;
+            const opt = buildOptions(`${sumInf}`, [`${a1 * den}`, `${sumInf + a1}`, `${mult}`], rng);
+            return {
+              question: `[س${v}] جد مجموع المتسلسلة الهندسية اللانهائية التي حدها الأول ${math(`a_1 = ${a1}`)} وأساسها ${math(`r = ` + frac('1', `${den}`))}؟`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `${math('S = ' + frac('a_1', '1 - r') + ' = ' + frac(`${a1}`, `1 - 1/${den}`) + ` = ${sumInf}`)}.`
+            };
+          }
+
+          case 'U3_L1': {
+            const a = ((idx % 5) + 2);
+            const b = ((idx % 7) - 3);
+            const c = ((idx % 6) - 2);
+            const ans = a * c + b;
+            const opt = buildOptions(`${ans}`, [`${ans + a}`, `${a * c - b}`, `${c}`], rng);
+            return {
+              question: `[س${v}] احسب قيمة النهاية: ${math(`\\lim_{x \\to ${c}} (${a}x ${b >= 0 ? '+' : '-'} ${Math.abs(b)})`)}`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `بالتعويض المباشر: ${math(`${a}(${c}) ${b >= 0 ? '+' : '-'} ${Math.abs(b)} = ${ans}`)}.`
+            };
+          }
+
+          case 'U3_L2': {
+            const L = ((idx % 5) + 2);
+            const M = ((idx % 4) + 1) * (idx % 3 === 0 ? -1 : 1);
+            const c1 = ((idx % 3) + 2);
+            const c2 = ((idx % 2) + 2);
+            const a = ((idx % 4) + 1);
+            const ans = c1 * L - c2 * M;
+            const opt = buildOptions(`${ans}`, [`${c1 * L + c2 * M}`, `${L - M}`, `${ans + c1}`], rng);
+            return {
+              question: `[س${v}] إذا كان ${math(`\\lim_{x \\to ${a}} f(x) = ${L}`)} و ${math(`\\lim_{x \\to ${a}} g(x) = ${M}`)}، فما قيمة ${math(`\\lim_{x \\to ${a}} [${c1}f(x) - ${c2}g(x)]`)}؟`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `باستخدام قوانين النهايات: ${math(`${c1}(${L}) - ${c2}(${M}) = ${ans}`)}.`
+            };
+          }
+
+          case 'U3_L3': {
+            const a = ((idx % 7) + 2);
+            const aSq = a * a;
+            const ans = 2 * a;
+            const opt = buildOptions(`${ans}`, [`${a}`, `${aSq}`, '0'], rng);
+            return {
+              question: `[س${v}] احسب قيمة النهاية الكسرية: ${math(`\\lim_{x \\to ${a}} ` + frac(`x^2 - ${aSq}`, `x - ${a}`))}`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `نحلل البسط فرقاً بين مربعين ونختصر ${math(`(x - ${a})`)} فينتج ${math(`${a} + ${a} = ${ans}`)}.`
+            };
+          }
+
+          case 'U3_L4':
+          default: {
+            const c = ((idx % 4) + 1);
+            const m = ((idx % 3) + 2);
+            const b = ((idx % 5) + 1);
+            const leftVal = m * c + b;
+            const kAns = leftVal - c * c;
+            const opt = buildOptions(`${kAns}`, [`${leftVal}`, `${leftVal + c * c}`, `${-kAns}`], rng);
+            return {
+              question: `[س${v}] جد قيمة الثابت ${math('k')} التي تجعل الاقتران ${math(`f(x) = ${m}x + ${b}`)} لـ ${math(`x < ${c}`)} و ${math(`f(x) = x^2 + k`)} لـ ${math(`x \\ge ${c}`)} متصلاً عند ${math(`x = ${c}`)}؟`,
+              options: opt.options,
+              correctIndex: opt.correctIndex,
+              explanation: `بمساواة النهاية من اليسار بالصورة عند ${math(`x = ${c}`)}: ${math(`${leftVal} = ${c * c} + k \\Rightarrow k = ${kAns}`)}.`
+            };
+          }
+        }
+      }
+
+      function generateQuestionBank() {
+        const rng = createSeededRng(20102026);
+        const bank = [];
+        let idNum = 1;
+
+        Object.values(CURRICULUM).forEach((unit) => {
+          unit.lessons.forEach((lesson) => {
+            LESSON_QUOTAS.forEach((quota) => {
+              for (let v = 1; v <= quota.count; v++) {
+                const qData = makeLessonQuestion(lesson.id, quota.difficulty, v, idNum, rng);
+                bank.push({
+                  id: `Q_${idNum++}`,
+                  unitId: unit.id,
+                  lessonId: lesson.id,
+                  difficulty: quota.difficulty,
+                  ...qData
+                });
+              }
+            });
+          });
+        });
+
+        return bank;
+      }
+
+      const QUESTION_BANK = generateQuestionBank();
+
+      /* -----------------------------------------------------------------------
+         3. SOUND EFFECTS (WEB AUDIO API)
+         ----------------------------------------------------------------------- */
+      const SoundFX = {
+        ctx: null,
+        ensureCtx() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        playTone(freq, type, duration, delay = 0) {
+          if (!state.settings.soundEffects) return;
+          try {
+            this.ensureCtx();
+            if (!this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+            gain.gain.setValueAtTime(0.08, this.ctx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(this.ctx.currentTime + delay);
+            osc.stop(this.ctx.currentTime + delay + duration);
+          } catch (_) {}
+        },
+        correct() {
+          this.playTone(523.25, 'sine', 0.14, 0);
+          this.playTone(659.25, 'sine', 0.22, 0.1);
+        },
+        wrong() {
+          this.playTone(220, 'triangle', 0.18, 0);
+          this.playTone(175, 'triangle', 0.24, 0.12);
+        },
+        timeout() {
+          this.playTone(330, 'sawtooth', 0.28, 0);
+        }
+      };
+
+      /* -----------------------------------------------------------------------
+         4. STATE & STORAGE
+         ----------------------------------------------------------------------- */
+      const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
+      const ALL_UNIT_IDS = Object.keys(CURRICULUM);
+      const ALL_LESSON_IDS = Object.values(CURRICULUM).flatMap((u) => u.lessons.map((l) => l.id));
+
+      const DEFAULT_SETTINGS = {
+        themeMode: 'light',
+        accent: 'royal',
+        fontSize: 'md',
+        soundEffects: true,
+        instantExplanation: true,
+        autoNext: false,
+        shuffleQuestions: true,
+        shuffleOptions: true,
+        showNavigator: true
+      };
+
+      const DEFAULT_STATS = {
+        examsCompleted: 0,
+        questionsSolved: 0,
+        totalPercentageSum: 0
+      };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return { ...fallback };
+          return { ...fallback, ...JSON.parse(raw) };
+        } catch (_) {
+          return { ...fallback };
+        }
+      }
+
+      const state = {
+        settings: loadJson('tawjihi2010_v4_settings', DEFAULT_SETTINGS),
+        stats: loadJson('tawjihi2010_v4_stats', DEFAULT_STATS),
+
+        questionCount: 20,
+        difficulty: 'ALL',
+        timerSeconds: 60,
+        selectedUnits: new Set(ALL_UNIT_IDS),
+        selectedLessons: new Set(ALL_LESSON_IDS),
+
+        activeQuestions: [],
+        currentIndex: 0,
+        answers: {},
+        remainingSeconds: 60,
+        timerInterval: null,
+        examStartTime: 0,
+        reviewFilter: 'all'
+      };
+
+      function saveSettings() {
+        try { localStorage.setItem('tawjihi2010_v4_settings', JSON.stringify(state.settings)); } catch (_) {}
+      }
+
+      function saveStats() {
+        try { localStorage.setItem('tawjihi2010_v4_stats', JSON.stringify(state.stats)); } catch (_) {}
+      }
+
+      /* -----------------------------------------------------------------------
+         5. VISUAL SETTINGS & SITES RENDERING
+         ----------------------------------------------------------------------- */
+      function applyVisualSettings() {
+        const htmlEl = document.documentElement;
+        if (state.settings.themeMode === 'dark') htmlEl.classList.add('dark');
+        else htmlEl.classList.remove('dark');
+
+        htmlEl.setAttribute('data-accent', state.settings.accent);
+        htmlEl.setAttribute('data-font-size', state.settings.fontSize);
+
+        const iconEl = document.getElementById('quick-theme-icon');
+        const labelEl = document.getElementById('quick-theme-label');
+        if (state.settings.themeMode === 'dark') {
+          iconEl.textContent = '☀️';
+          labelEl.textContent = 'الوضع النهاري';
+        } else {
+          iconEl.textContent = '🌙';
+          labelEl.textContent = 'الوضع الليلي';
+        }
+
+        document.querySelectorAll('.theme-mode-card').forEach((card) => {
+          const match = card.dataset.themeMode === state.settings.themeMode;
+          card.classList.toggle('ring-2', match);
+          card.classList.toggle('ring-amber-400', match);
+          const check = card.querySelector('.mode-check');
+          if (check) check.classList.toggle('hidden', !match);
+        });
+
+        document.querySelectorAll('.accent-choice-btn').forEach((btn) => {
+          btn.classList.toggle('theme-border-active', btn.dataset.accentChoice === state.settings.accent);
+        });
+
+        document.querySelectorAll('.fsize-btn').forEach((btn) => {
+          btn.classList.toggle('theme-btn-primary', btn.dataset.fsize === state.settings.fontSize);
+        });
+
+        document.getElementById('opt-sound').checked = state.settings.soundEffects;
+        document.getElementById('opt-instant-exp').checked = state.settings.instantExplanation;
+        document.getElementById('opt-auto-next').checked = state.settings.autoNext;
+        document.getElementById('opt-shuffle-q').checked = state.settings.shuffleQuestions;
+        document.getElementById('opt-shuffle-opts').checked = state.settings.shuffleOptions;
+        document.getElementById('opt-show-nav').checked = state.settings.showNavigator;
+
+        const navWrap = document.getElementById('run-navigator-wrapper');
+        if (navWrap) navWrap.classList.toggle('hidden', !state.settings.showNavigator);
+
+        updateStatsUI();
+      }
+
+      function updateStatsUI() {
+        document.getElementById('stat-exams-done').textContent = String(state.stats.examsCompleted);
+        document.getElementById('stat-qs-solved').textContent = String(state.stats.questionsSolved);
+        const avg = state.stats.examsCompleted > 0
+          ? Math.round(state.stats.totalPercentageSum / state.stats.examsCompleted)
+          : 0;
+        document.getElementById('stat-avg-score').textContent = `${avg}%`;
+      }
+
+      function renderSitesBars() {
+        const topBar = document.getElementById('top-sites-bar');
+        const settingsList = document.getElementById('settings-sites-list');
+        const modalList = document.getElementById('modal-sites-list');
+
+        topBar.innerHTML = `
+          <span class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs shrink-0">
+            📐 الرياضيات (الحالي)
+          </span>
+        `;
+        settingsList.innerHTML = '';
+        modalList.innerHTML = '';
+
+        EXTERNAL_SITES.forEach((site) => {
+          // Top bar direct anchor
+          const a = document.createElement('a');
+          a.href = site.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-bold text-xs shrink-0 flex items-center gap-1.5 transition';
+          a.innerHTML = `<span>${site.icon}</span><span>${site.label}</span><span class="text-amber-300 text-[10px]">↗</span>`;
+          topBar.appendChild(a);
+
+          // Settings list item
+          const sRow = document.createElement('div');
+          sRow.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          sRow.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-black text-sm text-slate-900 dark:text-white">${site.icon} ${site.title}</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400 truncate mt-0.5" dir="ltr">${site.url}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold theme-btn-primary">فتح ↗</a>
+              <button type="button" class="copy-site-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-zinc-200">نسخ الرابط</button>
+            </div>
+          `;
+          sRow.querySelector('.copy-site-btn').addEventListener('click', (ev) => copyLinkWithFeedback(site.url, ev.currentTarget));
+          settingsList.appendChild(sRow);
+
+          // Modal list item
+          const mRow = document.createElement('div');
+          mRow.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          mRow.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-black text-sm text-slate-900 dark:text-white">${site.icon} ${site.title}</div>
+              <div class="text-xs text-blue-700 dark:text-amber-400 font-semibold truncate mt-0.5" dir="ltr">${site.url}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-extrabold theme-btn-primary">فتح في نافذة جديدة ↗</a>
+              <button type="button" class="copy-modal-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-zinc-200">نسخ الرابط</button>
+            </div>
+          `;
+          mRow.querySelector('.copy-modal-btn').addEventListener('click', (ev) => copyLinkWithFeedback(site.url, ev.currentTarget));
+          modalList.appendChild(mRow);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         6. CONFIGURATOR RENDERING & COUNTERS
+         ----------------------------------------------------------------------- */
+      function getScopeQuestions() {
+        return QUESTION_BANK.filter(
+          (q) => state.selectedUnits.has(q.unitId) && state.selectedLessons.has(q.lessonId)
+        );
+      }
+
+      function getFilteredQuestions() {
+        const scope = getScopeQuestions();
+        if (state.difficulty === 'ALL') return scope;
+        return scope.filter((q) => q.difficulty === state.difficulty);
+      }
+
+      function renderUnitsGrid() {
+        const grid = document.getElementById('units-cards-grid');
+        grid.innerHTML = '';
+
+        Object.values(CURRICULUM).forEach((unit) => {
+          const isChecked = state.selectedUnits.has(unit.id);
+          const unitTotal = QUESTION_BANK.filter((q) => q.unitId === unit.id).length;
+
+          const label = document.createElement('label');
+          label.className = isChecked
+            ? 'cursor-pointer rounded-2xl border-2 theme-border-active p-4 flex items-start justify-between gap-3 transition shadow-sm'
+            : 'cursor-pointer rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-slate-400 dark:hover:border-zinc-600 p-4 flex items-start justify-between gap-3 transition';
+
+          label.innerHTML = `
+            <div class="flex items-start gap-3">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} class="mt-1 w-5 h-5 rounded cursor-pointer" />
+              <div>
+                <div class="font-black text-sm sm:text-base text-slate-900 dark:text-white">${unit.title}</div>
+                <div class="text-xs font-semibold text-slate-500 dark:text-zinc-400 mt-0.5">${unit.lessons.length} دروس • ${unitTotal} سؤالاً</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${isChecked ? 'theme-btn-primary' : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'}">
+              ${isChecked ? 'محددة ✓' : 'غير محددة'}
+            </span>
+          `;
+
+          label.querySelector('input').addEventListener('change', (e) => {
+            if (e.target.checked) {
+              state.selectedUnits.add(unit.id);
+              unit.lessons.forEach((l) => state.selectedLessons.add(l.id));
+            } else {
+              state.selectedUnits.delete(unit.id);
+              unit.lessons.forEach((l) => state.selectedLessons.delete(l.id));
+            }
+            syncConfiguratorUI();
+          });
+
+          grid.appendChild(label);
+        });
+      }
+
+      function renderLessonsGroups() {
+        const container = document.getElementById('lessons-groups-container');
+        container.innerHTML = '';
+
+        if (state.selectedUnits.size === 0) {
+          container.innerHTML = `
+            <div class="text-center py-5 text-xs sm:text-sm font-extrabold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl">
+              يرجى اختيار وحدة واحدة على الأقل لعرض دروسها ودمجها.
+            </div>
+          `;
+          return;
+        }
+
+        Object.values(CURRICULUM).forEach((unit) => {
+          if (!state.selectedUnits.has(unit.id)) return;
+
+          const group = document.createElement('div');
+          group.className = 'space-y-2';
+          group.innerHTML = `<div class="text-xs font-black theme-text-primary flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${unit.title}</span></div>`;
+
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5';
+
+          unit.lessons.forEach((lesson) => {
+            const active = state.selectedLessons.has(lesson.id);
+            const qCount = QUESTION_BANK.filter((q) => q.lessonId === lesson.id).length;
+
+            const pill = document.createElement('label');
+            pill.className = active
+              ? 'cursor-pointer rounded-xl border-2 border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40 px-3 py-2.5 flex items-center justify-between gap-2 transition'
+              : 'cursor-pointer rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-slate-400 px-3 py-2.5 flex items-center justify-between gap-2 transition';
+
+            pill.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <input type="checkbox" ${active ? 'checked' : ''} class="w-4 h-4 rounded accent-emerald-600 shrink-0 cursor-pointer" />
+                <span class="text-xs font-extrabold text-slate-900 dark:text-zinc-100 truncate" title="${lesson.name}">${lesson.name}</span>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0 ${active ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400'}">
+                ${qCount} س
+              </span>
+            `;
+
+            pill.querySelector('input').addEventListener('change', (e) => {
+              if (e.target.checked) state.selectedLessons.add(lesson.id);
+              else state.selectedLessons.delete(lesson.id);
+              syncConfiguratorUI();
+            });
+
+            row.appendChild(pill);
+          });
+
+          group.appendChild(row);
+          container.appendChild(group);
+        });
+      }
+
+      function renderDifficultyCards() {
+        const grid = document.getElementById('difficulty-cards-grid');
+        grid.innerHTML = '';
+
+        const levels = [
+          { key: 'ALL', label: 'شامل (الكل)', desc: 'جميع مستويات بنك الأسئلة' },
+          { key: 'سهل', label: 'المستوى السهل', desc: 'تأسيس وأفكار مباشرة' },
+          { key: 'متوسط', label: 'المستوى المتوسط', desc: 'مسائل متنوعة ومهارات أساسية' },
+          { key: 'صعب', label: 'المستوى الصعب', desc: 'مسائل مركبة وتحليلية' },
+          { key: 'الوزاري 🔥', label: 'الوزاري 🔥', desc: 'أسئلة بنمط الامتحان الوزاري' }
+        ];
+
+        const scopeQs = getScopeQuestions();
+
+        levels.forEach((lvl) => {
+          const siteCount = lvl.key === 'ALL'
+            ? QUESTION_BANK.length
+            : QUESTION_BANK.filter((q) => q.difficulty === lvl.key).length;
+
+          const scopeCount = lvl.key === 'ALL'
+            ? scopeQs.length
+            : scopeQs.filter((q) => q.difficulty === lvl.key).length;
+
+          const isSelected = state.difficulty === lvl.key;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected
+            ? 'text-right p-4 rounded-2xl border-2 theme-border-active shadow-sm transition flex flex-col justify-between gap-2'
+            : 'text-right p-4 rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-slate-400 dark:hover:border-zinc-600 transition flex flex-col justify-between gap-2';
+
+          btn.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="font-black text-sm sm:text-base ${isSelected ? 'theme-text-primary' : 'text-slate-900 dark:text-white'}">${lvl.label}</div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200">
+                  الموقع: ${siteCount} سؤال
+                </span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  المتاح: ${scopeCount}
+                </span>
+              </div>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">${lvl.desc}</p>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.difficulty = lvl.key;
+            syncConfiguratorUI();
+          });
+
+          grid.appendChild(btn);
+        });
+      }
+
+      function syncConfiguratorUI() {
+        renderUnitsGrid();
+        renderLessonsGroups();
+        renderDifficultyCards();
+
+        const availCount = getFilteredQuestions().length;
+        document.getElementById('available-pool-badge').textContent = String(availCount);
+        document.getElementById('q-preset-all-num').textContent = String(availCount);
+        document.getElementById('scope-summary-pill').textContent =
+          `محدد: ${state.selectedUnits.size} وحدات • ${state.selectedLessons.size} دروس`;
+
+        const notice = document.getElementById('config-notice');
+        if (availCount === 0) {
+          notice.textContent = 'يرجى تحديد وحدة واحدة ودرس واحد على الأقل لبدء الامتحان.';
+          notice.className = 'rounded-2xl px-4 py-3 text-sm font-bold border bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300';
+          notice.classList.remove('hidden');
+        } else if (state.questionCount > availCount) {
+          notice.textContent = `العدد المتاح في النطاق والمستوى المحدد حالياً هو (${availCount}) سؤالاً. سيتم اعتماد (${availCount}) سؤالاً عند بدء الامتحان.`;
+          notice.className = 'rounded-2xl px-4 py-3 text-sm font-bold border bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-300';
+          notice.classList.remove('hidden');
+        } else {
+          notice.classList.add('hidden');
+        }
+      }
+
+      function setQuestionCount(val) {
+        let num = parseInt(val, 10);
+        if (Number.isNaN(num) || num < 1) num = 1;
+        if (num > QUESTION_BANK.length) num = QUESTION_BANK.length;
+
+        state.questionCount = num;
+        document.getElementById('q-count-input').value = num;
+        document.getElementById('q-count-slider').value = num;
+
+        document.querySelectorAll('.q-preset-btn').forEach((btn) => {
+          const p = parseInt(btn.dataset.qpreset, 10);
+          btn.className = p === num
+            ? 'q-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold theme-btn-primary transition'
+            : 'q-preset-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition';
+        });
+
+        syncConfiguratorUI();
+      }
+
+      function setTimerPreset(preset) {
+        if (preset === 'none') {
+          state.timerSeconds = null;
+          document.getElementById('timer-status-label').textContent = 'بلا تايمر';
+        } else {
+          const sec = parseInt(preset, 10) || 60;
+          state.timerSeconds = sec;
+          document.getElementById('timer-status-label').textContent = `${sec} ثانية لكل سؤال`;
+        }
+
+        document.querySelectorAll('.t-preset-btn').forEach((btn) => {
+          const p = btn.dataset.tpreset;
+          const active = (state.timerSeconds === null && p === 'none') ||
+            (state.timerSeconds !== null && parseInt(p, 10) === state.timerSeconds);
+          btn.className = active
+            ? 't-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold theme-btn-primary transition'
+            : 't-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 transition';
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         7. EXAM ENGINE & RESULTS
+         ----------------------------------------------------------------------- */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function clearTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function startExam() {
+        clearTimer();
+        const pool = getFilteredQuestions();
+        if (pool.length === 0) return;
+
+        const count = Math.min(state.questionCount, pool.length);
+        const orderedPool = state.settings.shuffleQuestions ? shuffleArray(pool) : pool.slice();
+
+        state.activeQuestions = orderedPool.slice(0, count).map((q) => {
+          if (!state.settings.shuffleOptions) return { ...q };
+          const correctHtml = q.options[q.correctIndex];
+          const shuffledOpts = shuffleArray(q.options);
+          return {
+            ...q,
+            options: shuffledOpts,
+            correctIndex: shuffledOpts.indexOf(correctHtml)
+          };
+        });
+
+        state.currentIndex = 0;
+        state.answers = {};
+        state.examStartTime = Date.now();
+
+        document.getElementById('exam-configurator').classList.add('hidden');
+        document.getElementById('exam-results').classList.add('hidden');
+        document.getElementById('exam-runner').classList.remove('hidden');
+
+        buildNavigatorGrid();
+        renderQuestion(true);
+        document.getElementById('exam-runner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function startQuestionTimer() {
+        clearTimer();
+        const box = document.getElementById('run-timer-box');
+
+        if (state.timerSeconds === null) {
+          box.innerHTML = '<span class="text-emerald-300 text-xs font-extrabold">بلا تايمر</span>';
+          return;
+        }
+
+        if (state.answers[state.currentIndex]) {
+          box.innerHTML = '<span class="text-xs font-bold">✓ تمت الإجابة</span>';
+          return;
+        }
+
+        state.remainingSeconds = state.timerSeconds;
+        box.innerHTML = `<span>⏱</span><span id="run-timer-val">${state.remainingSeconds}</span><span class="text-xs text-slate-300">ث</span>`;
+
+        state.timerInterval = setInterval(() => {
+          state.remainingSeconds -= 1;
+          const el = document.getElementById('run-timer-val');
+          if (el) el.textContent = Math.max(0, state.remainingSeconds);
+
+          if (state.remainingSeconds <= 0) {
+            clearTimer();
+            SoundFX.timeout();
+            state.answers[state.currentIndex] = {
+              selectedOption: null,
+              isCorrect: false,
+              timedOut: true
+            };
+            renderQuestion(false);
+            updateNavigatorBadge(state.currentIndex);
+          }
+        }, 1000);
+      }
+
+      function renderQuestion(resetTimer = true) {
+        const q = state.activeQuestions[state.currentIndex];
+        const total = state.activeQuestions.length;
+        const ans = state.answers[state.currentIndex];
+
+        document.getElementById('run-q-counter').textContent = `السؤال ${state.currentIndex + 1} من ${total}`;
+        document.getElementById('run-diff-badge').textContent = q.difficulty;
+
+        const unitObj = CURRICULUM[q.unitId];
+        const lessonObj = unitObj?.lessons.find((l) => l.id === q.lessonId);
+        document.getElementById('run-unit-badge').textContent = unitObj ? unitObj.shortTitle : '';
+        document.getElementById('run-lesson-label').textContent = `${unitObj ? unitObj.title : ''} • ${lessonObj ? lessonObj.name : ''}`;
+
+        const pct = Math.round(((state.currentIndex + 1) / total) * 100);
+        document.getElementById('run-progress-bar').style.width = `${pct}%`;
+
+        document.getElementById('run-question-stem').innerHTML = q.question;
+
+        const optGrid = document.getElementById('run-options-grid');
+        optGrid.innerHTML = '';
+
+        q.options.forEach((optHtml, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = Boolean(ans);
+
+          let cardClass = 'w-full text-right p-4 rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-slate-400 dark:hover:border-zinc-600 transition flex items-center gap-3.5 font-bold text-slate-800 dark:text-zinc-100';
+          let letterClass = 'w-9 h-9 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-white font-black flex items-center justify-center shrink-0 text-sm';
+
+          if (ans) {
+            if (idx === q.correctIndex) {
+              cardClass = 'w-full text-right p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 transition flex items-center gap-3.5 font-extrabold text-emerald-950 dark:text-emerald-200';
+              letterClass = 'w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center shrink-0 text-sm';
+            } else if (idx === ans.selectedOption) {
+              cardClass = 'w-full text-right p-4 rounded-2xl border-2 border-red-500 bg-red-50 dark:bg-red-950/50 transition flex items-center gap-3.5 font-extrabold text-red-950 dark:text-red-200';
+              letterClass = 'w-9 h-9 rounded-xl bg-red-600 text-white font-black flex items-center justify-center shrink-0 text-sm';
+            } else {
+              cardClass = 'w-full text-right p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/40 opacity-65 flex items-center gap-3.5 font-semibold text-slate-600 dark:text-zinc-400';
+            }
+          }
+
+          btn.className = cardClass;
+          btn.innerHTML = `
+            <span class="${letterClass}">${ARABIC_LETTERS[idx]}</span>
+            <span class="option-dynamic-text leading-relaxed">${optHtml}</span>
+          `;
+
+          btn.addEventListener('click', () => handleAnswerSelect(idx));
+          optGrid.appendChild(btn);
+        });
+
+        const expCard = document.getElementById('run-explanation-card');
+        if (ans && state.settings.instantExplanation) {
+          expCard.classList.remove('hidden');
+          document.getElementById('run-explanation-body').innerHTML = q.explanation;
+
+          const tag = document.getElementById('run-feedback-pill');
+          const heading = document.getElementById('run-feedback-heading');
+
+          if (ans.isCorrect) {
+            heading.textContent = 'إجابة صحيحة! أحسنت';
+            tag.textContent = 'صحيح ✓';
+            tag.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300';
+          } else if (ans.timedOut) {
+            heading.textContent = 'انتهى الوقت — خطوات الحل:';
+            tag.textContent = 'انتهى الوقت';
+            tag.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300';
+          } else {
+            heading.textContent = 'إجابة خاطئة — خطوات الحل:';
+            tag.textContent = 'خطأ ✕';
+            tag.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300';
+          }
+        } else {
+          expCard.classList.add('hidden');
+        }
+
+        const answeredCount = Object.keys(state.answers).length;
+        const correctCount = Object.values(state.answers).filter((a) => a.isCorrect).length;
+        document.getElementById('run-live-score').textContent = `الإجابات الصحيحة: ${correctCount} / ${answeredCount}`;
+
+        document.getElementById('run-prev-btn').disabled = state.currentIndex === 0;
+        document.getElementById('run-next-btn').textContent =
+          state.currentIndex === total - 1 ? 'عرض النتيجة النهائية ←' : 'التالي ←';
+
+        highlightNavigatorActive();
+        if (resetTimer) startQuestionTimer();
+      }
+
+      function handleAnswerSelect(optIdx) {
+        if (state.answers[state.currentIndex]) return;
+        clearTimer();
+
+        const q = state.activeQuestions[state.currentIndex];
+        const isCorrect = optIdx === q.correctIndex;
+
+        if (isCorrect) SoundFX.correct();
+        else SoundFX.wrong();
+
+        state.answers[state.currentIndex] = {
+          selectedOption: optIdx,
+          isCorrect,
+          timedOut: false
+        };
+
+        renderQuestion(false);
+        updateNavigatorBadge(state.currentIndex);
+
+        if (state.settings.autoNext) {
+          setTimeout(() => {
+            if (state.currentIndex < state.activeQuestions.length - 1) {
+              state.currentIndex += 1;
+              renderQuestion(true);
+            } else {
+              finishExam();
+            }
+          }, 1450);
+        }
+      }
+
+      function buildNavigatorGrid() {
+        const grid = document.getElementById('run-navigator-grid');
+        grid.innerHTML = '';
+        state.activeQuestions.forEach((_, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.navIdx = idx;
+          b.textContent = String(idx + 1);
+          b.className = 'w-8 h-8 rounded-lg text-xs font-extrabold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 transition';
+          b.addEventListener('click', () => {
+            state.currentIndex = idx;
+            renderQuestion(true);
+          });
+          grid.appendChild(b);
+        });
+        highlightNavigatorActive();
+      }
+
+      function updateNavigatorBadge(idx) {
+        const b = document.querySelector(`button[data-nav-idx="${idx}"]`);
+        if (!b || !state.answers[idx]) return;
+        const ok = state.answers[idx].isCorrect;
+        b.className = ok
+          ? 'w-8 h-8 rounded-lg text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white transition'
+          : 'w-8 h-8 rounded-lg text-xs font-extrabold border border-red-500 bg-red-500 text-white transition';
+      }
+
+      function highlightNavigatorActive() {
+        document.querySelectorAll('button[data-nav-idx]').forEach((b) => {
+          const i = parseInt(b.dataset.navIdx, 10);
+          b.classList.toggle('ring-2', i === state.currentIndex);
+          b.classList.toggle('ring-amber-400', i === state.currentIndex);
+        });
+      }
+
+      function finishExam() {
+        clearTimer();
+        const total = state.activeQuestions.length;
+        const correctCount = Object.values(state.answers).filter((a) => a.isCorrect).length;
+        const wrongCount = total - correctCount;
+        const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+        const elapsedSec = Math.max(1, Math.round((Date.now() - state.examStartTime) / 1000));
+        const mins = Math.floor(elapsedSec / 60);
+        const secs = elapsedSec % 60;
+        const timeText = mins > 0 ? `${mins} د ${secs} ث` : `${secs} ث`;
+
+        state.stats.examsCompleted += 1;
+        state.stats.questionsSolved += total;
+        state.stats.totalPercentageSum += pct;
+        saveStats();
+        updateStatsUI();
+
+        document.getElementById('exam-runner').classList.add('hidden');
+        document.getElementById('exam-results').classList.remove('hidden');
+
+        document.getElementById('res-pct').textContent = `${pct}%`;
+        document.getElementById('res-correct').textContent = String(correctCount);
+        document.getElementById('res-wrong').textContent = String(wrongCount);
+        document.getElementById('res-time-spent').textContent = timeText;
+
+        const gradeBadge = document.getElementById('res-grade-badge');
+        const trophy = document.getElementById('res-trophy');
+        const summary = document.getElementById('res-summary-text');
+
+        if (pct >= 90) {
+          trophy.textContent = '🏆';
+          gradeBadge.textContent = 'التقدير: امتياز';
+          summary.textContent = 'أداء ممتاز يا بطل توجيهي 2010! استمر بهذا المستوى نحو التفوق.';
+        } else if (pct >= 75) {
+          trophy.textContent = '🌟';
+          gradeBadge.textContent = 'التقدير: جيد جداً';
+          summary.textContent = 'نتيجة رائعة! راجع الأسئلة غير الموفقة لتثبيت جميع القوانين.';
+        } else if (pct >= 50) {
+          trophy.textContent = '📘';
+          gradeBadge.textContent = 'التقدير: جيد';
+          summary.textContent = 'بداية جيدة، راجع الشروحات التفصيلية وأعد المحاولة لتعزيز مستواك.';
+        } else {
+          trophy.textContent = '💪';
+          gradeBadge.textContent = 'بحاجة لمراجعة إضافية';
+          summary.textContent = 'راجع خطوات الحل لكل سؤال وابدأ بجولة تدريبية جديدة بكل ثقة.';
+        }
+
+        renderAnalyticsBreakdown();
+        state.reviewFilter = 'all';
+        renderReviewList();
+        document.getElementById('exam-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function renderAnalyticsBreakdown() {
+        const unitWrap = document.getElementById('res-unit-breakdown');
+        const diffWrap = document.getElementById('res-diff-breakdown');
+        unitWrap.innerHTML = '';
+        diffWrap.innerHTML = '';
+
+        Object.values(CURRICULUM).forEach((u) => {
+          let uTotal = 0;
+          let uCorrect = 0;
+          state.activeQuestions.forEach((q, idx) => {
+            if (q.unitId === u.id) {
+              uTotal++;
+              if (state.answers[idx]?.isCorrect) uCorrect++;
+            }
+          });
+          if (uTotal === 0) return;
+          const uPct = Math.round((uCorrect / uTotal) * 100);
+          unitWrap.innerHTML += `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-extrabold">
+                <span>${u.title}</span>
+                <span>${uCorrect}/${uTotal} (${uPct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                <div class="h-full bg-emerald-500" style="width: ${uPct}%"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        ['سهل', 'متوسط', 'صعب', 'الوزاري 🔥'].forEach((d) => {
+          let dTotal = 0;
+          let dCorrect = 0;
+          state.activeQuestions.forEach((q, idx) => {
+            if (q.difficulty === d) {
+              dTotal++;
+              if (state.answers[idx]?.isCorrect) dCorrect++;
+            }
+          });
+          if (dTotal === 0) return;
+          const dPct = Math.round((dCorrect / dTotal) * 100);
+          diffWrap.innerHTML += `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-extrabold">
+                <span>${d}</span>
+                <span>${dCorrect}/${dTotal} (${dPct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                <div class="h-full bg-amber-400" style="width: ${dPct}%"></div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      function renderReviewList() {
+        const list = document.getElementById('res-review-list');
+        list.innerHTML = '';
+
+        state.activeQuestions.forEach((q, idx) => {
+          const ans = state.answers[idx];
+          const isCorrect = Boolean(ans && ans.isCorrect);
+          if (state.reviewFilter === 'wrong' && isCorrect) return;
+
+          const userChoice = ans && ans.selectedOption !== null && ans.selectedOption !== undefined
+            ? `${ARABIC_LETTERS[ans.selectedOption]} — ${q.options[ans.selectedOption]}`
+            : (ans && ans.timedOut ? 'انتهى الوقت ولم تُختر إجابة' : 'لم يُجب عليه');
+
+          const rightChoice = `${ARABIC_LETTERS[q.correctIndex]} — ${q.options[q.correctIndex]}`;
+
+          const card = document.createElement('div');
+          card.className = isCorrect
+            ? 'rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 sm:p-5 space-y-2.5'
+            : 'rounded-2xl border border-red-200 dark:border-red-800 bg-red-50/40 dark:bg-red-950/20 p-4 sm:p-5 space-y-2.5';
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-black px-2.5 py-1 rounded-lg theme-btn-primary">سؤال ${idx + 1} • ${q.difficulty}</span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300'}">
+                ${isCorrect ? 'إجابة صحيحة' : 'إجابة خاطئة'}
+              </span>
+            </div>
+            <div class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base leading-relaxed">${q.question}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+                <span class="font-bold text-slate-500">إجابتك: </span>
+                <span class="font-extrabold ${isCorrect ? 'text-emerald-600' : 'text-red-600'}">${userChoice}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-emerald-200 dark:border-emerald-800">
+                <span class="font-bold text-slate-500">الإجابة الصحيحة: </span>
+                <span class="font-extrabold text-emerald-600 dark:text-emerald-400">${rightChoice}</span>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-950 rounded-xl p-3 border border-slate-200 dark:border-zinc-800 leading-relaxed">
+              <strong class="text-slate-900 dark:text-amber-400">خطوات الحل: </strong>${q.explanation}
+            </div>
+          `;
+          list.appendChild(card);
+        });
+
+        if (list.innerHTML === '') {
+          list.innerHTML = `
+            <div class="text-center py-6 text-sm font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl border border-emerald-200 dark:border-emerald-800">
+              ممتاز! لا توجد أسئلة خاطئة في هذا الامتحان.
+            </div>
+          `;
+        }
+      }
+
+      function exitToConfigurator() {
+        clearTimer();
+        document.getElementById('exam-runner').classList.add('hidden');
+        document.getElementById('exam-results').classList.add('hidden');
+        document.getElementById('exam-configurator').classList.remove('hidden');
+        document.getElementById('exam-configurator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* -----------------------------------------------------------------------
+         8. MODALS & EVENTS
+         ----------------------------------------------------------------------- */
+      function openSettingsModal(tabKey = 'appearance') {
+        document.getElementById('settings-modal').classList.remove('hidden');
+        switchSettingsTab(tabKey);
+      }
+
+      function closeSettingsModal() {
+        document.getElementById('settings-modal').classList.add('hidden');
+      }
+
+      function switchSettingsTab(tabKey) {
+        document.querySelectorAll('.settings-tab-btn').forEach((btn) => {
+          const active = btn.dataset.stab === tabKey;
+          btn.className = active
+            ? 'settings-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-black border-b-2 border-blue-700 text-blue-800 dark:text-amber-400 dark:border-amber-400 bg-white dark:bg-zinc-900 shrink-0'
+            : 'settings-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white shrink-0';
+        });
+
+        document.querySelectorAll('.settings-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `stab-panel-${tabKey}`);
+        });
+      }
+
+      function bindEvents() {
+        document.getElementById('quick-theme-toggle').addEventListener('click', () => {
+          state.settings.themeMode = state.settings.themeMode === 'dark' ? 'light' : 'dark';
+          saveSettings();
+          applyVisualSettings();
+        });
+
+        document.getElementById('open-settings-btn').addEventListener('click', () => openSettingsModal('appearance'));
+        document.getElementById('footer-settings-link').addEventListener('click', () => openSettingsModal('appearance'));
+        document.getElementById('close-settings-btn').addEventListener('click', closeSettingsModal);
+        document.getElementById('done-settings-btn').addEventListener('click', closeSettingsModal);
+
+        document.getElementById('open-sites-modal-btn').addEventListener('click', () => {
+          document.getElementById('sites-modal').classList.remove('hidden');
+        });
+        document.getElementById('close-sites-modal-btn').addEventListener('click', () => {
+          document.getElementById('sites-modal').classList.add('hidden');
+        });
+        document.getElementById('close-sites-modal-btn-2').addEventListener('click', () => {
+          document.getElementById('sites-modal').classList.add('hidden');
+        });
+
+        document.querySelectorAll('.settings-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchSettingsTab(btn.dataset.stab));
+        });
+
+        document.querySelectorAll('.theme-mode-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            state.settings.themeMode = card.dataset.themeMode;
+            saveSettings();
+            applyVisualSettings();
+          });
+        });
+
+        document.querySelectorAll('.accent-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.settings.accent = btn.dataset.accentChoice;
+            saveSettings();
+            applyVisualSettings();
+          });
+        });
+
+        document.querySelectorAll('.fsize-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.settings.fontSize = btn.dataset.fsize;
+            saveSettings();
+            applyVisualSettings();
+          });
+        });
+
+        document.getElementById('opt-sound').addEventListener('change', (e) => {
+          state.settings.soundEffects = e.target.checked;
+          saveSettings();
+        });
+        document.getElementById('opt-instant-exp').addEventListener('change', (e) => {
+          state.settings.instantExplanation = e.target.checked;
+          saveSettings();
+        });
+        document.getElementById('opt-auto-next').addEventListener('change', (e) => {
+          state.settings.autoNext = e.target.checked;
+          saveSettings();
+        });
+        document.getElementById('opt-shuffle-q').addEventListener('change', (e) => {
+          state.settings.shuffleQuestions = e.target.checked;
+          saveSettings();
+        });
+        document.getElementById('opt-shuffle-opts').addEventListener('change', (e) => {
+          state.settings.shuffleOptions = e.target.checked;
+          saveSettings();
+        });
+        document.getElementById('opt-show-nav').addEventListener('change', (e) => {
+          state.settings.showNavigator = e.target.checked;
+          saveSettings();
+          applyVisualSettings();
+        });
+
+        document.getElementById('reset-stats-btn').addEventListener('click', () => {
+          state.stats = { ...DEFAULT_STATS };
+          saveStats();
+          updateStatsUI();
+          const fb = document.getElementById('settings-reset-feedback');
+          fb.textContent = 'تم تصفير إحصائيات الطالب بنجاح.';
+          fb.classList.remove('hidden');
+        });
+
+        document.getElementById('reset-all-settings-btn').addEventListener('click', () => {
+          state.settings = { ...DEFAULT_SETTINGS };
+          saveSettings();
+          applyVisualSettings();
+          const fb = document.getElementById('settings-reset-feedback');
+          fb.textContent = 'تمت استعادة الإعدادات الافتراضية بنجاح.';
+          fb.classList.remove('hidden');
+        });
+
+        document.querySelectorAll('.unit-combo-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const units = btn.dataset.combo.split(',');
+            state.selectedUnits = new Set(units);
+            state.selectedLessons = new Set();
+            units.forEach((uId) => {
+              CURRICULUM[uId]?.lessons.forEach((l) => state.selectedLessons.add(l.id));
+            });
+            document.querySelectorAll('.unit-combo-btn').forEach((b) => {
+              const match = b === btn;
+              b.className = match
+                ? 'unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-extrabold theme-btn-primary shadow-sm'
+                : 'unit-combo-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 transition';
+            });
+            syncConfiguratorUI();
+          });
+        });
+
+        document.getElementById('lessons-select-all-btn').addEventListener('click', () => {
+          state.selectedLessons = new Set();
+          state.selectedUnits.forEach((uId) => {
+            CURRICULUM[uId]?.lessons.forEach((l) => state.selectedLessons.add(l.id));
+          });
+          syncConfiguratorUI();
+        });
+
+        document.getElementById('lessons-clear-all-btn').addEventListener('click', () => {
+          state.selectedLessons.clear();
+          syncConfiguratorUI();
+        });
+
+        document.getElementById('q-count-input').addEventListener('change', (e) => setQuestionCount(e.target.value));
+        document.getElementById('q-count-slider').addEventListener('input', (e) => setQuestionCount(e.target.value));
+        document.querySelectorAll('.q-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setQuestionCount(btn.dataset.qpreset));
+        });
+        document.getElementById('q-preset-all-btn').addEventListener('click', () => {
+          const avail = getFilteredQuestions().length;
+          if (avail > 0) setQuestionCount(avail);
+        });
+
+        document.querySelectorAll('.t-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setTimerPreset(btn.dataset.tpreset));
+        });
+
+        document.getElementById('start-exam-btn').addEventListener('click', startExam);
+        document.getElementById('run-exit-btn').addEventListener('click', exitToConfigurator);
+        document.getElementById('run-finish-btn').addEventListener('click', finishExam);
+
+        document.getElementById('run-prev-btn').addEventListener('click', () => {
+          if (state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            renderQuestion(true);
+          }
+        });
+
+        document.getElementById('run-next-btn').addEventListener('click', () => {
+          if (state.currentIndex < state.activeQuestions.length - 1) {
+            state.currentIndex += 1;
+            renderQuestion(true);
+          } else {
+            finishExam();
+          }
+        });
+
+        document.getElementById('res-retry-btn').addEventListener('click', startExam);
+        document.getElementById('res-back-btn').addEventListener('click', exitToConfigurator);
+
+        document.getElementById('filter-review-all').addEventListener('click', () => {
+          state.reviewFilter = 'all';
+          document.getElementById('filter-review-all').className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold theme-btn-primary';
+          document.getElementById('filter-review-wrong').className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800';
+          renderReviewList();
+        });
+
+        document.getElementById('filter-review-wrong').addEventListener('click', () => {
+          state.reviewFilter = 'wrong';
+          document.getElementById('filter-review-wrong').className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-red-600 text-white';
+          document.getElementById('filter-review-all').className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200';
+          renderReviewList();
+        });
+      }
+
+      renderSitesBars();
+      applyVisualSettings();
+      syncConfiguratorUI();
+      setQuestionCount(20);
+      setTimerPreset('60');
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
